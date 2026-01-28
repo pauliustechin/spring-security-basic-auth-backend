@@ -1,5 +1,8 @@
 package com.psem.securityBasicAuth.security.services;
+import com.psem.securityBasicAuth.model.AppRole;
+import com.psem.securityBasicAuth.model.Role;
 import com.psem.securityBasicAuth.model.User;
+import com.psem.securityBasicAuth.repository.RoleRepository;
 import com.psem.securityBasicAuth.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
@@ -10,6 +13,7 @@ import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -17,11 +21,12 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
-
+import java.util.Set;
 
 
 @Configuration
 @EnableWebSecurity
+@EnableMethodSecurity
 public class WebSecurityConfig {
 
     @Autowired
@@ -44,7 +49,9 @@ public class WebSecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http.csrf(csrf -> csrf.disable())
-                .authorizeHttpRequests(request -> request.anyRequest().authenticated())
+                .authorizeHttpRequests(request ->
+                                request.requestMatchers("/h2-console/**").permitAll()
+                                        .anyRequest().authenticated())
                 .httpBasic(Customizer.withDefaults())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
 
@@ -65,8 +72,26 @@ public class WebSecurityConfig {
 
 
     @Bean
-    public CommandLineRunner initData(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+    public CommandLineRunner initData(RoleRepository roleRepository, UserRepository userRepository, PasswordEncoder passwordEncoder) {
         return args -> {
+
+            // initializing
+            // get Role object by roleName or create new and only then get it, if it doesn't exist.
+            Role userRole = roleRepository.findByRoleName(AppRole.ROLE_USER)
+                    .orElseGet(() -> {
+                        Role newUserRole = new Role(AppRole.ROLE_USER);
+                        return roleRepository.save(newUserRole);
+                    });
+
+            Role adminRole = roleRepository.findByRoleName(AppRole.ROLE_ADMIN)
+                    .orElseGet(() -> {
+                        Role newUserRole = new Role(AppRole.ROLE_ADMIN);
+                        return roleRepository.save(newUserRole);
+                    });
+
+            // create sets of user roles, since user accepts set of roles.
+            Set<Role> userRoles = Set.of(userRole);
+            Set<Role> adminRoles = Set.of(adminRole);
 
             // Create user if it doesn't exist
             if (!userRepository.existsByUsername("user")) {
@@ -80,10 +105,12 @@ public class WebSecurityConfig {
             }
 
             userRepository.findByUsername("user").ifPresent(user -> {
+                user.setRoles(userRoles);
                 userRepository.save(user);
             });
 
             userRepository.findByUsername("admin").ifPresent(admin -> {
+                admin.setRoles(adminRoles);
                 userRepository.save(admin);
             });
         };
