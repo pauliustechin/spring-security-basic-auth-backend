@@ -39,10 +39,10 @@ public class WebSecurityConfig {
     private UserDetailsService userDetailsService;
 
 
-    @Bean
-    public AuthenticationManager authenticationManager(AuthenticationConfiguration authConfig) throws Exception{
-        return authConfig.getAuthenticationManager();
-    }
+//    @Bean
+//    public AuthenticationManager authenticationManager(AuthenticationConfiguration authConfig) throws Exception{
+//        return authConfig.getAuthenticationManager();
+//    }
 
     @Bean
     // create passwordEncoder object
