@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api")
 public class UserController {
 
+    // add authorization for user role
     @PreAuthorize("hasRole('ROLE_USER')")
     @GetMapping("/user")
     public String userEndPoint(){
@@ -20,8 +21,4 @@ public class UserController {
     public String adminEndPoint(){
         return "Hello admin";
     }
-
-
-
-
 }

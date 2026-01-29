@@ -26,6 +26,7 @@ import java.util.Set;
 
 @Configuration
 @EnableWebSecurity
+// enable authorization
 @EnableMethodSecurity
 public class WebSecurityConfig {
 
