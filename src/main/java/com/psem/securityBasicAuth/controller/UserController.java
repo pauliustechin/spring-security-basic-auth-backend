@@ -20,8 +20,10 @@ public class UserController {
     public String userEndPoint(Principal principal){
 
         String username = principal.getName();
+        String role = userService.getRole(username);
 
-        return "Hello " + username + "!!!";
+        return "Hello " + username + "!!!" +
+                " Your role is: " + role;
     }
 
     @PreAuthorize("hasRole('ROLE_ADMIN')")
@@ -29,7 +31,9 @@ public class UserController {
     public String adminEndPoint(Principal principal){
 
         String username = principal.getName();
+        String role = userService.getRole(username);
 
-        return "Hello " + username + "!!!";
+        return "Hello " + username + "!!!" +
+                " Your role is: " + role;
     }
 }

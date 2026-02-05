@@ -3,9 +3,6 @@ package com.psem.securityBasicAuth.model;
 import jakarta.persistence.*;
 import lombok.*;
 
-import java.util.HashSet;
-import java.util.Set;
-
 @Entity
 @NoArgsConstructor
 @AllArgsConstructor
@@ -17,7 +14,7 @@ public class Role {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long userId;
 
-    // Add @Enumerated to string, because by default database expects Integer
+    // Add @Enumerated, since by default database expects an Integer
     @Enumerated(EnumType.STRING)
     @Column(name="role_name")
     private AppRole roleName;
@@ -25,7 +22,5 @@ public class Role {
     public Role(AppRole roleName) {
         this.roleName = roleName;
     }
-
-
 
 }
