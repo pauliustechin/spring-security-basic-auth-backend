@@ -36,4 +36,10 @@ public class UserController {
         return "Hello " + username + "!!!" +
                 " Your role is: " + role;
     }
+
+    @GetMapping("/signin")
+    public String signIn(Principal principal){
+
+        return "Login is successful";
+    }
 }
