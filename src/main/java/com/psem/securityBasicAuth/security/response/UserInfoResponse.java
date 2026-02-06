@@ -1,11 +1,11 @@
-package com.psem.securityBasicAuth.security.services.response;
+package com.psem.securityBasicAuth.security.response;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
 import java.util.List;
 
+// user response DTO when user signs in
 @Data
 @AllArgsConstructor
 public class UserInfoResponse {

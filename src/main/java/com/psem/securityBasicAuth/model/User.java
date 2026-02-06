@@ -21,8 +21,8 @@ public class User {
     private String username;
     private String password;
 
-    // Create constructor without userId for initializing default users with CommandLineRunner.
-    public User(String username, @Nullable String password) {
+    // Create constructor without userId for users initialization with CommandLineRunner.
+    public User(@Nullable String username, @Nullable String password) {
         this.username = username;
         this.password = password;
     }

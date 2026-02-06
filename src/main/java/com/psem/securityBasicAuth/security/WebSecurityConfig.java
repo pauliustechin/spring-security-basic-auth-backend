@@ -1,10 +1,11 @@
-package com.psem.securityBasicAuth.security.services;
+package com.psem.securityBasicAuth.security;
 import com.psem.securityBasicAuth.model.AppRole;
 import com.psem.securityBasicAuth.model.Role;
 import com.psem.securityBasicAuth.model.User;
 import com.psem.securityBasicAuth.repository.RoleRepository;
 import com.psem.securityBasicAuth.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -35,6 +36,9 @@ public class WebSecurityConfig {
     @Autowired
     private UserDetailsService userDetailsService;
 
+    @Value("${frontend.url}")
+    String frontEndUrl;
+
     @Bean
     // create passwordEncoder object
     // use BCryptPasswordEncoder algorithm, which automatically uses salting
@@ -43,10 +47,11 @@ public class WebSecurityConfig {
     }
 
 
+    // set CorsConfigurationSource to prevent from CORS issue
     @Bean
     public CorsConfigurationSource corsConfigurationSource(){
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(Arrays.asList("http://localhost:5173"));
+        configuration.setAllowedOrigins(Arrays.asList(frontEndUrl));
         configuration.setAllowedMethods(Arrays.asList("GET", "POST"));
         configuration.addAllowedHeader("*");
         configuration.setAllowCredentials(true);
@@ -64,6 +69,7 @@ public class WebSecurityConfig {
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(request ->
                                         request.requestMatchers("/h2-console/**").permitAll()
+                                                .requestMatchers("/api/auth/signout").permitAll()
                                                 .anyRequest().authenticated())
                 .httpBasic(c -> c.authenticationEntryPoint(
                         (request, response, authException) ->

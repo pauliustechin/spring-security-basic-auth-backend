@@ -11,6 +11,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.stream.Collectors;
 
+// custom implementation of UserDetails
 @Data
 @NoArgsConstructor
 public class UserDetailsImpl implements UserDetails {
