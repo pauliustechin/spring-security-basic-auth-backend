@@ -3,6 +3,7 @@
 Topics covered by this project:
 * Spring security (Basic Authentication)
 * User authorization
+* Password hashing
 * Prevent from CORS issue when Spring Security is used
 * Configuration of SecurityFilterChain
 * Using localStorage (frontEnd)
