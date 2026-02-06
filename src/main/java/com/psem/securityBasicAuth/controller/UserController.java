@@ -1,11 +1,15 @@
 package com.psem.securityBasicAuth.controller;
 
+import com.psem.securityBasicAuth.model.Role;
 import com.psem.securityBasicAuth.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api")
@@ -20,10 +24,10 @@ public class UserController {
     public String userEndPoint(Principal principal){
 
         String username = principal.getName();
-        String role = userService.getRole(username);
+        List<String> roles = userService.getRoles(username).stream().map(role -> role.getRoleName().toString()).toList();
 
         return "Hello " + username + "!!!" +
-                " Your role is: " + role;
+                " Your roles are: " + roles + ".";
     }
 
     @PreAuthorize("hasRole('ROLE_ADMIN')")
@@ -31,15 +35,10 @@ public class UserController {
     public String adminEndPoint(Principal principal){
 
         String username = principal.getName();
-        String role = userService.getRole(username);
+        List<String> roles = userService.getRoles(username).stream().map(role -> role.getRoleName().toString()).toList();
 
         return "Hello " + username + "!!!" +
-                " Your role is: " + role;
+                " Your roles are: " + roles + ".";
     }
 
-    @GetMapping("/signin")
-    public String signIn(Principal principal){
-
-        return "Login is successful";
-    }
 }

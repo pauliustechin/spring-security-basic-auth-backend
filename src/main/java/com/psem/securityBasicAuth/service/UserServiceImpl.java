@@ -9,6 +9,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.List;
+
 @Service
 public class UserServiceImpl implements UserService{
 
@@ -20,14 +22,14 @@ public class UserServiceImpl implements UserService{
 
 
     @Override
-    public String getRole(String username) {
+    public List<Role> getRoles(String username) {
 
         User user = userRepository.findByUsername(username)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
         Long userId = user.getUserId();
 
-        Role role = roleRepository.findByUserId(userId);
+        List<Role> roles = roleRepository.findByUserId(userId);
 
-        return role.getRoleName().toString();
+        return roles;
     }
 }
